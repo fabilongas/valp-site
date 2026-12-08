@@ -6,7 +6,7 @@
 <title>Valp TV · Mídia indoor em Fortaleza</title>
 <meta name="description" content="A Valp TV coloca telas em salas de espera e lugares com movimento em Fortaleza. Seu anúncio aparece para quem está esperando, e você acompanha o resultado.">
 <meta property="og:title" content="Valp TV · Quem espera, vê.">
-<meta property="og:description" content="Telas em salas de espera em Fortaleza. Anuncie ou tenha uma tela no seu espaço.">
+<meta property="og:description" content="6 telas, mais de 3.500 alunos e as famílias que esperam por eles. Anuncie na Valp TV, em Fortaleza.">
 <meta property="og:image" content="https://valp.com.br/img/og-tv.png">
 <meta property="og:type" content="website">
 <link rel="icon" href="../img/favicon-tv.svg" type="image/svg+xml">
@@ -102,6 +102,21 @@ footer a{color:var(--creme)}
   .fita{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:520px){.passos{grid-template-columns:1fr}}
+/* números */
+.numeros{background:var(--azul);color:var(--preto);padding-block:clamp(48px,7vw,96px)}
+.numeros .grade{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px)}
+.numeros .n{font-size:clamp(52px,6.4vw,112px);white-space:nowrap;display:block;margin-bottom:.12em}
+.numeros p{margin:0;max-width:22em;font-size:clamp(17px,1.3vw,20px)}
+.numeros h2{margin-bottom:.8em}
+.numeros .quem{margin-top:clamp(28px,4vw,48px);padding-top:20px;border-top:6px solid var(--preto);font-size:clamp(18px,1.5vw,23px);max-width:46em}
+
+/* possibilidades */
+.formatos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.formato{background:#fff;padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:10px;border-top:8px solid var(--azul)}
+.formato h3{font-size:clamp(20px,1.6vw,24px);margin:0}
+.formato p{margin:0}
+@media (max-width:860px){.numeros .grade{grid-template-columns:1fr}.formatos{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.formatos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -138,6 +153,19 @@ footer a{color:var(--creme)}
   </div>
 </section>
 
+
+<section class="numeros" aria-labelledby="num-t">
+  <div class="wrap">
+    <h2 class="larga" id="num-t" style="font-size:clamp(28px,3vw,44px)">Na estreia.</h2>
+    <div class="grade">
+      <div><span class="n larga">+3.500</span><p>alunos nas escolas onde as telas ficam.</p></div>
+      <div><span class="n larga">6</span><p>telas ligadas logo no começo, em recepções e salas de espera.</p></div>
+      <div><span class="n larga">15 s</span><p>por anúncio, repetido várias vezes por hora.</p></div>
+    </div>
+    <p class="quem">E quem vê não é só o aluno: são os pais, as mães, os avós, as babás e os funcionários que passam e esperam ali todos os dias.</p>
+  </div>
+</section>
+
 <section id="como" aria-labelledby="como-t">
   <div class="wrap">
     <h2 class="larga" id="como-t">Como funciona para quem anuncia.</h2>
@@ -161,6 +189,20 @@ footer a{color:var(--creme)}
       <div class="local">Aviso do local</div><div class="local">Promoção da casa</div><div class="anuncio">Seu anúncio</div>
     </div>
     <div class="legenda" aria-hidden="true"><span style="--c:#2a282a">Conteúdo do local</span><span style="--c:var(--azul)">Anúncio de 15 segundos</span></div>
+  </div>
+</section>
+
+
+<section class="possibilidades" aria-labelledby="poss-t">
+  <div class="wrap">
+    <h2 class="larga" id="poss-t">Além da tela.</h2>
+    <p class="lead">A tela é o começo. Dá para combinar o anúncio com outras ações para o público lembrar de você.</p>
+    <div class="formatos">
+      <article class="formato"><h3 class="larga">Anúncio na tela</h3><p>Vídeo ou imagem de 15 segundos na programação das telas.</p></article>
+      <article class="formato"><h3 class="larga">QR code medido</h3><p>Quem se interessar aponta o celular. Você vê quantas pessoas leram.</p></article>
+      <article class="formato"><h3 class="larga">Parceria no Instagram</h3><p>Post em collab e stories para levar a sua marca também para as redes.</p></article>
+      <article class="formato"><h3 class="larga">Ativação no local</h3><p>Estande, amostra, degustação ou sorteio para quem está esperando.</p></article>
+    </div>
   </div>
 </section>
 
