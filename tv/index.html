@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valp TV · Mídia indoor em Fortaleza</title>
+<meta name="description" content="A Valp TV coloca telas em salas de espera e lugares com movimento em Fortaleza. Seu anúncio aparece para quem está esperando, e você acompanha o resultado.">
+<meta property="og:title" content="Valp TV · Quem espera, vê.">
+<meta property="og:description" content="Telas em salas de espera em Fortaleza. Anuncie ou tenha uma tela no seu espaço.">
+<meta property="og:image" content="https://valp.com.br/img/og-tv.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="../img/favicon-tv.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{--preto:#0B0A0B;--creme:#EBE5DA;--azul:#2F80FF;--azul2:#D9E6FF;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--preto);font-family:Archivo,system-ui,sans-serif;font-size:clamp(17px,1.2vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+.larga{font-stretch:125%;font-weight:800;letter-spacing:-.015em;line-height:.95}
+.mono{font-family:'Space Mono',monospace}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+
+header{background:var(--preto);color:var(--creme)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:16px}
+header img{height:52px;width:auto;display:block;margin-left:-12px}
+header nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+header nav a{text-decoration:none}
+header nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* abertura: a TV */
+.abertura{background:var(--preto);color:var(--creme);padding-bottom:clamp(56px,8vw,110px)}
+.abertura .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(28px,5vw,64px)}
+.abertura p{margin:0 0 28px;max-width:28em;color:#cfc8bb;font-size:clamp(18px,1.45vw,22px)}
+.abertura h1{font-size:clamp(20px,1.6vw,24px);font-weight:700;margin:0 0 18px;color:var(--creme)}
+.tv{position:relative;background:#1b1a1b;padding:clamp(10px,1.2vw,16px);border-radius:10px;box-shadow:0 0 0 1px #2c2a2c}
+.tv::after{content:"";position:absolute;left:50%;bottom:-22px;width:28%;height:10px;transform:translateX(-50%);background:#1b1a1b;border-radius:0 0 6px 6px}
+.tela{aspect-ratio:16/9;background:var(--azul);color:var(--preto);display:flex;flex-direction:column;justify-content:center;padding:6% 7%;position:relative;overflow:hidden}
+.tela .linha{display:block;font-size:clamp(40px,6.2vw,104px)}
+.tela::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(180deg,rgba(11,10,11,.10) 0 2px,transparent 2px 6px);pointer-events:none}
+.tela small{position:absolute;left:7%;bottom:7%;font-size:clamp(11px,.9vw,14px)}
+.tela .qr{position:absolute;right:6%;bottom:8%;width:12%;aspect-ratio:1;background:
+  conic-gradient(var(--preto) 25%,transparent 0 50%,var(--preto) 0 75%,transparent 0) 0 0/33.3% 33.3%,var(--creme);outline:4px solid var(--creme)}
+@media (prefers-reduced-motion:no-preference){
+  .tela .linha{clip-path:inset(0 0 100% 0);animation:acende .5s steps(6,end) forwards}
+  .tela .linha:nth-child(2){animation-delay:.5s}
+  .tela small,.tela .qr{opacity:0;animation:aparece .4s ease 1.2s forwards}
+  @keyframes acende{to{clip-path:inset(0 0 0 0)}}
+  @keyframes aparece{to{opacity:1}}
+}
+.botoes{display:flex;flex-wrap:wrap;gap:12px}
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--azul);color:var(--preto);text-decoration:none;padding:16px 24px;font-weight:700;font-stretch:112%;transition:transform .15s ease}
+.botao:hover{transform:translateY(-2px)}
+.botao.claro{background:transparent;color:var(--creme);box-shadow:inset 0 0 0 2px var(--creme)}
+.botao svg{width:16px;height:16px}
+
+section{padding-block:clamp(64px,9vw,130px)}
+h2{font-size:clamp(34px,4.6vw,70px);margin:0 0 .6em}
+.lead{max-width:34em;margin:0 0 clamp(32px,4vw,56px)}
+
+/* como funciona */
+.passos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px);counter-reset:p}
+.passos li{counter-increment:p;border-top:6px solid var(--preto);padding-top:18px}
+.passos li::before{content:counter(p);display:block;font-family:'Space Mono',monospace;font-weight:700;font-size:15px;margin-bottom:10px}
+.passos h3{font-size:clamp(20px,1.6vw,24px);margin:0 0 .4em}
+.passos p{margin:0}
+
+/* a programação */
+.programa{background:var(--preto);color:var(--creme)}
+.programa .lead{color:#cfc8bb}
+.fita{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+.fita div{height:clamp(72px,8vw,110px);padding:10px;font-size:clamp(11px,.9vw,14px);display:flex;align-items:flex-end;line-height:1.25}
+.fita .local{background:#2a282a;color:var(--creme)}
+.fita .anuncio{background:var(--azul);color:var(--preto);font-weight:700}
+.legenda{display:flex;flex-wrap:wrap;gap:24px;margin-top:20px;font-size:15px;color:#cfc8bb}
+.legenda span::before{content:"";display:inline-block;width:14px;height:14px;margin-right:8px;vertical-align:-2px;background:var(--c)}
+
+/* dois públicos */
+.publicos .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.publico{padding:clamp(28px,3.4vw,52px);display:flex;flex-direction:column;gap:18px}
+.publico h2{font-size:clamp(28px,3vw,46px);margin:0}
+.publico ul{margin:0;padding-left:1.1em}
+.publico li{margin-bottom:.4em}
+.publico .botao{align-self:flex-start;margin-top:auto}
+.p-anuncio{background:var(--azul)}
+.p-anuncio .botao{background:var(--preto);color:var(--creme)}
+.p-local{background:var(--azul2)}
+.p-local .botao{background:var(--preto);color:var(--creme)}
+
+footer{background:var(--preto);color:#9d978c;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
+footer a{color:var(--creme)}
+
+@media (max-width:860px){
+  header nav .esconde{display:none}
+  .abertura .wrap{grid-template-columns:1fr}
+  .passos{grid-template-columns:1fr 1fr}
+  .publicos .wrap{grid-template-columns:1fr}
+  .fita{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:520px){.passos{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a href="./" aria-label="Valp TV, início"><img src="../img/tv-negativo.svg" alt="Valp TV" width="144" height="52"></a>
+    <nav aria-label="Seções">
+      <a class="esconde" href="#como">Como funciona</a>
+      <a class="esconde" href="#publicos">Anunciar</a>
+      <a href="../">Valp</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="abertura" style="padding-top:0">
+  <div class="wrap">
+    <div>
+      <h1>Valp TV · mídia indoor em Fortaleza</h1>
+      <p>Telas em salas de espera e lugares com movimento. Enquanto as pessoas esperam, o seu anúncio aparece, e você acompanha o resultado.</p>
+      <div class="botoes">
+        <a class="botao" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Quero%20anunciar%20na%20Valp%20TV.">Quero anunciar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <a class="botao claro" href="#publicos">Quero uma tela no meu espaço</a>
+      </div>
+    </div>
+    <div class="tv" role="img" aria-label="Uma TV mostrando a frase: quem espera, vê.">
+      <div class="tela">
+        <span class="linha larga">Quem</span>
+        <span class="linha larga">espera, vê.</span>
+        <small class="mono">seu anúncio aqui · 15 s</small>
+        <span class="qr"></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como" aria-labelledby="como-t">
+  <div class="wrap">
+    <h2 class="larga" id="como-t">Como funciona para quem anuncia.</h2>
+    <p class="lead">Do vídeo pronto ao relatório no fim do mês. Você não precisa entender de tecnologia.</p>
+    <ol class="passos">
+      <li><h3 class="larga">Escolha as telas</h3><p>A gente mostra onde estão as telas e o tipo de público que passa por cada lugar.</p></li>
+      <li><h3 class="larga">Mande o anúncio</h3><p>Um vídeo ou imagem de 15 segundos. Se ainda não tiver, a gente ajuda a montar.</p></li>
+      <li><h3 class="larga">Entra na programação</h3><p>O anúncio passa várias vezes por hora, misturado com os avisos do próprio local.</p></li>
+      <li><h3 class="larga">Veja o resultado</h3><p>O anúncio pode ter um QR code. Todo mês chega um relatório com as exibições e as leituras do QR.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="programa" aria-labelledby="prog-t">
+  <div class="wrap">
+    <h2 class="larga" id="prog-t">O que passa na tela.</h2>
+    <p class="lead">Poucos anunciantes por tela, intercalados com conteúdo do local. Assim a tela continua útil para quem está esperando, e o seu anúncio não se perde no meio de dezenas de outros.</p>
+    <div class="fita" aria-label="Exemplo de sequência na tela">
+      <div class="local">Aviso do local</div><div class="local">Dica do dia</div><div class="anuncio">Seu anúncio</div>
+      <div class="local">Aviso do local</div><div class="local">Agenda</div><div class="anuncio">Outro anunciante</div>
+      <div class="local">Aviso do local</div><div class="local">Promoção da casa</div><div class="anuncio">Seu anúncio</div>
+    </div>
+    <div class="legenda" aria-hidden="true"><span style="--c:#2a282a">Conteúdo do local</span><span style="--c:var(--azul)">Anúncio de 15 segundos</span></div>
+  </div>
+</section>
+
+<section class="publicos" id="publicos" aria-label="Para quem é">
+  <div class="wrap">
+    <article class="publico p-anuncio">
+      <h2 class="larga">Quero anunciar</h2>
+      <p>Para negócios que querem ser vistos por quem está perto, na hora em que a pessoa tem tempo de prestar atenção.</p>
+      <ul>
+        <li>Público local, de bairro, que já está ali</li>
+        <li>Anúncio com QR code para medir o interesse</li>
+        <li>Relatório mensal das exibições</li>
+      </ul>
+      <a class="botao" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Quero%20anunciar%20na%20Valp%20TV.">Falar sobre anúncio <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </article>
+    <article class="publico p-local">
+      <h2 class="larga">Quero uma tela no meu espaço</h2>
+      <p>Para clínicas, escolas, salões e lojas com sala de espera. Você cede a TV e a gente cuida do resto.</p>
+      <ul>
+        <li>A gente instala o aparelho e cuida da programação</li>
+        <li>Os seus avisos e promoções passam na tela</li>
+        <li>Quem espera fica entretido e informado</li>
+      </ul>
+      <a class="botao" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Tenho%20um%20espa%C3%A7o%20e%20quero%20uma%20tela%20da%20Valp%20TV.">Falar sobre uma tela <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </article>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Valp TV · Fortaleza, Ceará · (85) 99617-0249</span>
+    <span>Uma marca <a href="../">Valp</a></span>
+  </div>
+</footer>
+</body>
+</html>
