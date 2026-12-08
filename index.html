@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Valp</title>
+<meta name="description" content="A Valp é um grupo de Fortaleza com três negócios: Studio Valp (produtos em 3D), Agência Valp (sites e sistemas) e Valp TV (mídia indoor).">
+<meta property="og:title" content="Valp">
+<meta property="og:description" content="Uma marca. Quatro jeitos de fazer.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Space+Mono:wght@400;700&display=swap">
+<style>
+:root{
+  --preto:#0B0A0B; --creme:#EBE5DA; --bege:#BCAD8B;
+  --laranja:#DD4814; --limao:#C6F03A; --azul:#2F80FF;
+  --pad:clamp(20px,5vw,72px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--preto);font-family:Archivo,system-ui,sans-serif;font-size:clamp(17px,1.2vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+.larga{font-stretch:125%;font-weight:800;letter-spacing:-.015em;line-height:.95}
+.mono{font-family:'Space Mono',monospace}
+.wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
+
+/* topo */
+header{position:absolute;inset:0 0 auto;z-index:5}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:20px}
+header img{height:48px;width:auto;display:block;margin-left:-12px}
+nav{display:flex;gap:clamp(14px,2.4vw,32px);font-size:15px}
+nav a{color:var(--creme);text-decoration:none}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* abertura */
+.abertura{background:var(--preto);color:var(--creme);min-height:min(100svh,1000px);display:flex;flex-direction:column;position:relative;overflow:hidden}
+.abertura .wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(24px,4vw,64px);padding-top:120px;padding-bottom:64px;width:100%}
+.abertura h1{font-size:clamp(48px,7.4vw,124px);margin:0 0 .45em}
+.abertura p{max-width:30em;margin:0;font-size:clamp(18px,1.45vw,22px);color:#cfc8bb}
+.v{width:100%;max-width:560px;justify-self:end;display:block;overflow:visible}
+@property --vc{syntax:'<color>';inherits:true;initial-value:#EBE5DA}
+.v g{transform-box:fill-box;transform-origin:center}
+.v path{fill:var(--vc);stroke:var(--vc);stroke-width:.35;stroke-linejoin:round}
+.camadas{display:flex;height:clamp(28px,4vw,46px)}
+.camadas span{flex:1;background:repeating-linear-gradient(180deg,var(--c) 0 7px,transparent 7px 11px)}
+
+@media (prefers-reduced-motion:no-preference){
+  .v g{animation:imprime .55s cubic-bezier(.2,.8,.2,1) both}
+  .v g:nth-child(6){animation-delay:.25s}
+  .v g:nth-child(5){animation-delay:.45s}
+  .v g:nth-child(4){animation-delay:.65s}
+  .v g:nth-child(3){animation-delay:.85s}
+  .v g:nth-child(2){animation-delay:1.05s}
+  .v g:nth-child(1){animation-delay:1.25s}
+  .v{animation:cor 1.6s ease both;animation-delay:1.9s}
+  @keyframes imprime{from{opacity:0;transform:translateY(-38%) scaleY(.4)}to{opacity:1;transform:none}}
+  @keyframes cor{0%{--vc:#EBE5DA}25%{--vc:#DD4814}50%{--vc:#C6F03A}75%{--vc:#2F80FF}100%{--vc:#EBE5DA}}
+}
+
+/* blocos creme */
+section{padding-block:clamp(72px,11vw,160px)}
+h2{font-size:clamp(36px,5vw,76px);margin:0 0 .6em}
+.quem .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:start}
+.quem h2{margin:0}
+.quem p{margin:0 0 1em;max-width:34em}
+.quem p.grande{font-size:clamp(21px,1.8vw,27px);line-height:1.4}
+
+/* conceito */
+.conceito{background:#E2DBCD}
+.historias{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,56px);margin-top:clamp(32px,4vw,56px)}
+.historia svg{width:96px;height:96px;display:block;margin-bottom:20px;background:var(--preto)}
+.historia h3{font-size:clamp(22px,1.9vw,28px);margin:0 0 .4em}
+.historia p{margin:0;max-width:24em}
+.conceito .fecho{margin-top:clamp(32px,4vw,56px);max-width:36em;font-size:clamp(19px,1.5vw,23px)}
+
+/* valores */
+.valores ul{list-style:none;margin:0;padding:0}
+.valores li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,5vw,80px);padding-block:clamp(26px,3vw,40px);border-top:6px solid var(--preto);position:relative}
+.valores li::after{content:"";position:absolute;left:0;right:0;top:4px;height:2px;background:var(--preto)}
+.valores li:last-child{border-bottom:6px solid var(--preto)}
+.valores h3{font-size:clamp(28px,3.2vw,48px);margin:0}
+.valores p{margin:0;max-width:32em;align-self:center}
+
+/* marcas */
+.marcas{padding-bottom:0}
+.marcas .intro{margin-bottom:clamp(36px,5vw,64px)}
+.marcas .intro p{max-width:34em;margin:0}
+.marca{background:var(--c);color:var(--preto)}
+.marca + .marca{margin-top:clamp(8px,1vw,12px)}
+.marca .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) auto;align-items:center;gap:clamp(20px,4vw,56px);padding-block:clamp(28px,3.4vw,48px)}
+.marca img{width:min(100%,320px);height:auto;display:block;margin-left:-16px}
+.marca .frase{font-size:clamp(22px,2vw,30px);margin:0 0 .35em}
+.marca .faz{margin:0;max-width:30em}
+.botao{display:inline-flex;align-items:center;gap:10px;background:var(--preto);color:var(--creme);text-decoration:none;padding:16px 24px;font-weight:700;font-stretch:112%;white-space:nowrap;transition:transform .15s ease}
+.botao:hover{transform:translateY(-2px)}
+.botao svg{width:16px;height:16px}
+.breve{font-size:14px;display:block;margin-top:8px;text-align:center}
+
+/* contato */
+.contato{background:var(--preto);color:var(--creme);margin-top:clamp(8px,1vw,12px)}
+.contato .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.contato h2{margin:0}
+.contato p{margin:0 0 24px;color:#cfc8bb;max-width:28em}
+.contato .botao{background:var(--creme);color:var(--preto)}
+footer{background:var(--preto);color:#9d978c;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px;border-top:1px solid #2a282a}
+
+@media (max-width:860px){
+  nav{display:none}
+  .abertura .wrap{grid-template-columns:1fr;padding-top:104px}
+  .v{max-width:300px;justify-self:start;order:-1}
+  .quem .wrap,.valores li,.contato .wrap{grid-template-columns:1fr}
+  .historias{grid-template-columns:1fr}
+  .marca .wrap{grid-template-columns:1fr;justify-items:start}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#topo" aria-label="Valp, início"><img src="img/valp.svg" alt="Valp" width="132" height="48"></a>
+    <nav aria-label="Seções">
+      <a href="#quem">Quem somos</a>
+      <a href="#valores">Valores</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+<section class="abertura" aria-labelledby="titulo" style="padding:0">
+  <div class="wrap">
+    <div>
+      <h1 id="titulo" class="larga">Uma marca.<br>Quatro jeitos de fazer.</h1>
+      <p>A Valp é um grupo de Fortaleza com três negócios: objetos impressos em 3D, sites e sistemas, e telas de mídia em lugares de espera.</p>
+    </div>
+    <svg class="v" viewBox="8 8 84 75" role="img" aria-label="Símbolo da Valp: um V formado por faixas">
+      <g><path d="M14.08,20 L10,10 L33,10 L36.86,20Z"/><path d="M85.92,20 L63.14,20 L67,10 L90,10Z"/></g>
+      <g><path d="M19.39,33 L15.31,23 L38.02,23 L41.89,33Z"/><path d="M84.69,23 L80.61,33 L58.11,33 L61.98,23Z"/></g>
+      <g><path d="M24.7,46 L20.62,36 L43.05,36 L46.91,46Z"/><path d="M79.38,36 L75.3,46 L53.09,46 L56.95,36Z"/></g>
+      <g><path d="M30.01,59 L25.93,49 L48.07,49 L50,54 L50,59Z"/><path d="M74.07,49 L69.99,59 L50,59 L50,54 L51.93,49Z"/></g>
+      <g><path d="M35.32,72 L31.24,62 L50,62 L50,72Z"/><path d="M68.76,62 L64.68,72 L50,72 L50,62Z"/></g>
+      <g><path d="M36.55,75 L50,75 L50,81 L39,81Z"/><path d="M63.45,75 L61,81 L50,81 L50,75Z"/></g>
+    </svg>
+  </div>
+  <div class="camadas" aria-hidden="true">
+    <span style="--c:var(--creme)"></span><span style="--c:var(--laranja)"></span><span style="--c:var(--limao)"></span><span style="--c:var(--azul)"></span>
+  </div>
+</section>
+
+<section class="quem" id="quem">
+  <div class="wrap">
+    <h2 class="larga">Feito por quem faz.</h2>
+    <div>
+      <p class="grande">A Valp nasceu em Fortaleza, das mãos do Fabio Valpereiro. Cada negócio do grupo faz uma coisa diferente, mas todos trabalham do mesmo jeito.</p>
+      <p>Começou com uma impressora 3D e virou mais: hoje a Valp também cria sites e sistemas para pequenos negócios e leva anúncios para telas em lugares onde as pessoas esperam. Quem atende é quem faz, sem intermediário.</p>
+    </div>
+  </div>
+</section>
+
+<section class="conceito" aria-labelledby="conceito-t">
+  <div class="wrap">
+    <h2 class="larga" id="conceito-t">Um V feito de faixas.</h2>
+    <p style="max-width:34em;margin:0">O símbolo da Valp é um V cortado em linhas horizontais. Cada negócio vê nele o seu jeito de construir.</p>
+    <div class="historias">
+      <article class="historia">
+        <svg viewBox="0 0 100 91" aria-hidden="true"><use href="#vmini" fill="#DD4814"/></svg>
+        <h3 class="larga">Camadas</h3>
+        <p>Na Studio Valp, a impressora sobe uma camada por cima da outra até a peça existir.</p>
+      </article>
+      <article class="historia">
+        <svg viewBox="0 0 100 91" aria-hidden="true"><use href="#vmini" fill="#C6F03A"/></svg>
+        <h3 class="larga">Linhas de código</h3>
+        <p>Na Agência Valp, linha por linha vira site, loja virtual e sistema.</p>
+      </article>
+      <article class="historia">
+        <svg viewBox="0 0 100 91" aria-hidden="true"><use href="#vmini" fill="#2F80FF"/></svg>
+        <h3 class="larga">Linhas da tela</h3>
+        <p>Na Valp TV, as linhas acendem uma a uma até formar a imagem.</p>
+      </article>
+    </div>
+    <p class="fecho">Um desenho só, três histórias. O símbolo nunca muda: muda a cor e o nome.</p>
+  </div>
+</section>
+
+<section class="valores" id="valores" aria-labelledby="valores-t">
+  <div class="wrap">
+    <h2 class="larga" id="valores-t">No que a gente acredita.</h2>
+    <ul>
+      <li><h3 class="larga">Pensar com cuidado</h3><p>Antes de fazer, a gente entende o que você precisa. Projeto bom começa com pergunta boa.</p></li>
+      <li><h3 class="larga">Fazer de verdade</h3><p>Peça na mão, site no ar, tela ligada. A gente entrega coisa que existe e funciona.</p></li>
+      <li><h3 class="larga">Mostrar o resultado</h3><p>Você acompanha o que recebeu: a foto da peça, o acesso ao site, o relatório de cada tela.</p></li>
+      <li><h3 class="larga">Falar simples</h3><p>Sem palavra difícil para impressionar. Se ficou confuso, a gente explica de novo.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="marcas" id="marcas" aria-labelledby="marcas-t">
+  <div class="wrap intro">
+    <h2 class="larga" id="marcas-t">As marcas da Valp.</h2>
+    <p>Cada negócio tem a sua cor e o seu site. Escolha por onde começar.</p>
+  </div>
+
+  <article class="marca" style="--c:var(--laranja)">
+    <div class="wrap">
+      <img src="img/studio.svg" alt="Studio Valp" width="464" height="168">
+      <div>
+        <p class="frase larga">Se dá pra imaginar, dá pra imprimir.</p>
+        <p class="faz">Objetos impressos em 3D: decoração, utilidades, personagens, presentes e brindes com a marca da sua empresa.</p>
+      </div>
+      <a class="botao" href="https://studiovalp.com.br">Visitar a Studio Valp <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </div>
+  </article>
+
+  <article class="marca" style="--c:var(--limao)">
+    <div class="wrap">
+      <img src="img/agencia.svg" alt="Agência Valp" width="464" height="168">
+      <div>
+        <p class="frase larga">Seu negócio no ar, do jeito certo.</p>
+        <p class="faz">Sites, lojas virtuais, sistemas e automações para pequenos negócios, do primeiro rascunho até o endereço no ar.</p>
+      </div>
+      <a class="botao" href="https://studiovalp.com.br/sites-e-apps.html">Pedir um orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </div>
+  </article>
+
+  <article class="marca" style="--c:var(--azul)">
+    <div class="wrap">
+      <img src="img/tv.svg" alt="Valp TV" width="464" height="168">
+      <div>
+        <p class="frase larga">Quem espera, vê.</p>
+        <p class="faz">Telas em salas de espera e lugares com movimento em Fortaleza. Seu anúncio passa ali, e você recebe o relatório de quantas vezes ele apareceu.</p>
+      </div>
+      <div>
+        <a class="botao" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Quero%20saber%20sobre%20anunciar%20na%20Valp%20TV.">Quero anunciar <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+        <span class="breve mono">site em breve</span>
+      </div>
+    </div>
+  </article>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="contato-t">
+  <div class="wrap">
+    <h2 class="larga" id="contato-t">Vamos conversar?</h2>
+    <div>
+      <p>Não sabe qual marca resolve o seu caso? Fala com a gente pelo WhatsApp que a gente indica o caminho.</p>
+      <a class="botao" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Valp.">Chamar no WhatsApp <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Valp · Fortaleza, Ceará</span>
+    <span>© 2026 Valp</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="vmini" viewBox="0 0 100 91">
+    <path d="M14.08,20 L10,10 L33,10 L36.86,20Z M85.92,20 L63.14,20 L67,10 L90,10Z M19.39,33 L15.31,23 L38.02,23 L41.89,33Z M84.69,23 L80.61,33 L58.11,33 L61.98,23Z M24.7,46 L20.62,36 L43.05,36 L46.91,46Z M79.38,36 L75.3,46 L53.09,46 L56.95,36Z M30.01,59 L25.93,49 L48.07,49 L50,54 L50,59Z M74.07,49 L69.99,59 L50,59 L50,54 L51.93,49Z M35.32,72 L31.24,62 L50,62 L50,72Z M68.76,62 L64.68,72 L50,72 L50,62Z M36.55,75 L50,75 L50,81 L39,81Z M63.45,75 L61,81 L50,81 L50,75Z"/>
+  </symbol>
+</svg>
+</body>
+</html>
