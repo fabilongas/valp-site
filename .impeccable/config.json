@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/index.html"
+        ],
+        "createdAt": "2026-12-08T23:10:38.005Z",
+        "reason": "Claude: falso positivo; seções de largura total com recuo lateral pelo .wrap (20–72px) e linhas de valores separadas só por filetes horizontais com 26–40px acima e abaixo, conferido nos prints de computador e celular"
+      }
+    ]
+  }
+}
