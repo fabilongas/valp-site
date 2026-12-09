@@ -20,6 +20,15 @@
         ],
         "createdAt": "2026-12-09T04:05:18.758Z",
         "reason": "Creme #EBE5DA é cor oficial da marca Valp (brandbook; memória feedback-creme-valp)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "agencia/index.html"
+        ],
+        "createdAt": "2026-12-09T04:14:43.736Z",
+        "reason": "Creme #EBE5DA é cor oficial da marca Valp (brandbook; memória feedback-creme-valp)"
       }
     ]
   }
