@@ -3,12 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Valp</title>
+<title>Valp · Studio, Agência e TV em Fortaleza</title>
 <meta name="description" content="A Valp é um grupo de Fortaleza com três negócios: Studio Valp (produtos em 3D), Agência Valp (sites e sistemas) e Valp TV (mídia indoor).">
-<meta property="og:title" content="Valp">
-<meta property="og:description" content="Uma marca. Quatro jeitos de fazer.">
+<meta property="og:title" content="Valp · Uma marca. Três jeitos de fazer.">
+<meta property="og:description" content="Objetos impressos em 3D, sites e sistemas, e telas de mídia em lugares de espera. Um grupo de Fortaleza.">
 <meta property="og:image" content="https://valp.com.br/img/og-valp.png">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://valp.com.br/">
+<meta property="og:site_name" content="Valp">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://valp.com.br/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,10 +25,10 @@
   --pad:clamp(20px,5vw,72px);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.botao:hover{transform:translateY(-2px)}}
 body{margin:0;background:var(--creme);color:var(--preto);font-family:Archivo,system-ui,sans-serif;font-size:clamp(17px,1.2vw,19px);line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--azul);outline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--preto);outline-offset:3px;box-shadow:0 0 0 6px var(--creme)}
 .larga{font-stretch:125%;font-weight:800;letter-spacing:-.015em;line-height:.95}
 .mono{font-family:'Space Mono',monospace}
 .wrap{padding-inline:var(--pad);max-width:1440px;margin-inline:auto}
@@ -96,7 +101,6 @@ h2{font-size:clamp(36px,5vw,76px);margin:0 0 .6em}
 .marca .frase{font-size:clamp(22px,2vw,30px);margin:0 0 .35em}
 .marca .faz{margin:0;max-width:30em}
 .botao{display:inline-flex;align-items:center;gap:10px;background:var(--preto);color:var(--creme);text-decoration:none;padding:16px 24px;font-weight:700;font-stretch:112%;white-space:nowrap;transition:transform .15s ease}
-.botao:hover{transform:translateY(-2px)}
 .botao svg{width:16px;height:16px}
 
 /* contato */
@@ -136,7 +140,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 <section class="abertura" aria-labelledby="titulo" style="padding:0">
   <div class="wrap">
     <div>
-      <h1 id="titulo" class="larga">Uma marca.<br>Quatro jeitos de fazer.</h1>
+      <h1 id="titulo" class="larga">Uma marca.<br>Três jeitos de fazer.</h1>
       <p>A Valp é um grupo de Fortaleza com três negócios: objetos impressos em 3D, sites e sistemas, e telas de mídia em lugares de espera.</p>
     </div>
     <svg class="v" viewBox="8 8 84 75" role="img" aria-label="Símbolo da Valp: um V formado por faixas">
@@ -222,7 +226,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <img src="img/agencia.svg" alt="Agência Valp" width="464" height="168">
       <div>
         <p class="frase larga">Seu negócio no ar, do jeito certo.</p>
-        <p class="faz">Sites, lojas virtuais, sistemas e automações para pequenos negócios, do primeiro rascunho até o endereço no ar.</p>
+        <p class="faz">Sites, lojas virtuais, sistemas, tráfego pago e atendimento no WhatsApp para pequenos negócios, do primeiro rascunho até o cliente chegando.</p>
       </div>
       <a class="botao" href="agencia/">Conhecer a Agência <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
     </div>
@@ -253,7 +257,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <footer>
   <div class="wrap">
-    <span>Valp · Fortaleza, Ceará</span>
+    <span>Valp · Fortaleza, Ceará · <a href="https://wa.me/5585996170249">(85) 99617-0249</a></span>
     <span>© 2026 Valp</span>
   </div>
 </footer>
