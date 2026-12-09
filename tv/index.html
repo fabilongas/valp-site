@@ -138,6 +138,42 @@ footer a{color:var(--creme)}
 .extras li{margin-bottom:.4em}
 .botao.escuro{background:var(--preto);color:var(--creme)}
 @media (max-width:860px){.planos{grid-template-columns:1fr}.descontos{font-size:14px}}
+/* montador de proposta */
+.monte{background:var(--preto);color:var(--creme)}
+.monte .lead{color:#cfc8bb}
+.montador{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.montador fieldset{grid-column:1;border:0;border-top:2px solid #3a383a;margin:0;padding:22px 0 8px}
+.montador legend{font-size:clamp(20px,1.6vw,24px);font-weight:800;font-stretch:125%;padding:0;display:flex;align-items:center;gap:12px}
+.passo{display:inline-grid;place-items:center;width:30px;height:30px;background:var(--azul);color:var(--preto);font-size:14px}
+.ajuda{color:#a9a39a;font-size:15px;margin:10px 0 14px}
+.ajuda.nota{margin-top:16px}
+.link{background:none;border:0;color:var(--creme);text-decoration:underline;text-underline-offset:4px;font:inherit;cursor:pointer;padding:0;margin-left:6px}
+.escolas{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.escolas label,.opcoes label,.adicional{display:flex;gap:12px;align-items:flex-start;background:#1b1a1b;border:2px solid #2c2a2c;padding:12px 14px;cursor:pointer}
+.escolas label:has(input:checked),.opcoes label:has(input:checked),.adicional:has(input:checked){border-color:var(--azul);background:#14223d}
+.escolas input,.opcoes input,.adicional input{accent-color:var(--azul);width:18px;height:18px;margin-top:3px;flex:none}
+.escolas b{display:block}
+.escolas small,.adicional small{color:#a9a39a}
+.opcoes{display:flex;flex-wrap:wrap;gap:8px}
+.opcoes small{color:var(--azul)}
+.adicionais{display:grid;gap:8px}
+.adicional .txt{flex:1}
+.adicional .preco{white-space:nowrap;font-weight:700}
+.adicional .qtd{display:block;margin-top:8px;font-size:14px;color:#cfc8bb}
+.adicional .qtd input{width:64px;height:auto;margin:0 0 0 6px;padding:4px 6px;background:var(--creme);color:var(--preto);border:0;accent-color:auto}
+.resumo{grid-column:2;grid-row:1/span 3;position:sticky;top:20px;background:var(--creme);color:var(--preto);padding:clamp(20px,2.4vw,30px)}
+.resumo h3{font-size:24px;margin:0 0 14px}
+.resumo dl{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:0 0 12px;font-size:15px}
+.resumo dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.resumo .total{border-top:2px solid var(--preto);padding-top:10px;margin-top:4px;font-weight:800}
+.resumo .grande{font-size:clamp(34px,3.2vw,46px);display:block;margin:6px 0 2px}
+.resumo .vazio{color:#5f5a52}
+.resumo .ajuda{color:#5f5a52;font-size:13px}
+.seu-nome{display:block;font-size:14px;margin:12px 0}
+.seu-nome input{display:block;width:100%;margin-top:4px;padding:10px;border:2px solid var(--preto);background:#fff;font:inherit}
+.resumo .botao{width:100%;justify-content:center}
+.resumo .botao[aria-disabled=true]{opacity:.45;pointer-events:none}
+@media (max-width:860px){.montador{grid-template-columns:1fr}.resumo{grid-column:1;grid-row:auto;position:static}}
 </style>
 </head>
 <body>
@@ -250,7 +286,41 @@ footer a{color:var(--creme)}
       <li>Extras: post em parceria no Instagram (+R$ 200), campanha com bilhetes e ativação no local (+R$ 690), exclusividade do seu ramo (+50%).</li>
       <li>Fundadores: os 10 primeiros anunciantes pagam 30% menos nos 3 primeiros meses.</li>
     </ul>
-    <a class="botao escuro" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Quero%20uma%20proposta%20da%20Valp%20TV.">Pedir uma proposta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    <a class="botao escuro" href="#monte">Montar a minha proposta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+  </div>
+</section>
+
+<section class="monte" id="monte" aria-labelledby="monte-t">
+  <div class="wrap">
+    <h2 class="larga" id="monte-t">Monte a sua proposta.</h2>
+    <p class="lead">Escolha as escolas, o tempo e o que mais quiser. O valor aparece na hora e você manda tudo pronto no nosso WhatsApp.</p>
+    <form class="montador" id="montador" onsubmit="return false">
+      <fieldset>
+        <legend><span class="passo mono">1</span> Em quais escolas?</legend>
+        <p class="ajuda">R$ 99/mês nas mais movimentadas e R$ 79/mês nas demais. Quanto mais escolas, maior o desconto. <button type="button" class="link" id="todas">Marcar todas</button></p>
+        <div class="escolas" id="escolas"></div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="passo mono">2</span> Por quanto tempo?</legend>
+        <div class="opcoes">
+          <label><input type="radio" name="meses" value="3" checked> 3 meses</label>
+          <label><input type="radio" name="meses" value="6"> 6 meses <small>−10%</small></label>
+          <label><input type="radio" name="meses" value="12"> 12 meses <small>−10%</small></label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend><span class="passo mono">3</span> Quer somar alguma ação?</legend>
+        <div class="adicionais" id="adicionais"></div>
+        <p class="ajuda nota">(Os custos das ações são por conta do contratante: brindes, amostras, material impresso, equipe e produção. As escolas e a Valp TV disponibilizam o espaço e o contato com os alunos e as famílias.)</p>
+      </fieldset>
+      <aside class="resumo" aria-live="polite">
+        <h3 class="larga">Sua proposta</h3>
+        <div id="resumo"><p class="vazio">Marque pelo menos uma escola.</p></div>
+        <label class="seu-nome">Nome da sua empresa <input id="empresa" autocomplete="organization" placeholder="Ex.: Clínica Sorriso"></label>
+        <a class="botao escuro" id="enviar" href="#" aria-disabled="true">Enviar pelo WhatsApp</a>
+        <p class="ajuda">Valores por mês, com o desconto por quantidade. A gente confirma as vagas e manda a proposta oficial.</p>
+      </aside>
+    </form>
   </div>
 </section>
 
@@ -286,5 +356,69 @@ footer a{color:var(--creme)}
     <span>Uma marca <a href="../">Valp</a></span>
   </div>
 </footer>
+<script>
+(function(){
+  var WA='5585996170249';
+  var ESCOLAS=[ // [nome, bairro, mais movimentada?]
+    ['Bezerra de Menezes','Open Mall, Av. Bezerra de Menezes',1],
+    ['Maraponga','Mondubim, Av. Godofredo Maciel',1],
+    ['Santos Dumont','Meireles, Av. Santos Dumont',1],
+    ['Washington Soares','Av. Washington Soares',1],
+    ['Eusébio','Guaribas, Eusébio',0],
+    ['Fátima','Fátima, Av. Treze de Maio',0],
+    ['Maracanaú','North Shopping Maracanaú',0],
+    ['Oliveira Paiva','Av. Oliveira Paiva',0],
+    ['Parque do Cocó','Parque Shopping, Cocó',0]];
+  var ADIC=[ // [id, nome, descrição, valor, tipo]
+    ['rede','Post em parceria no Instagram','Collab e stories no Instagram das escolas escolhidas.',200,'mes'],
+    ['campanha','Campanha','Seu anúncio passa 2 vezes por volta, bilhetes com QR para entregar e 1 ativação no local.',690,'mes'],
+    ['exclusiva','Exclusividade do seu ramo','Nenhum concorrente direto nas mesmas telas durante o contrato.',0.5,'pct'],
+    ['patrocinio','Conteúdo patrocinado','Um quadro útil da escola, como a dica do dia, com “oferecido por” a sua marca.',400,'mes'],
+    ['dia','Dia da marca','Um dia em que a sua marca domina as telas da escola, com ação presencial combinada.',250,'dia']];
+  var PRECO={1:99,0:79}, CIDADE=599;
+  function desc(n){return n>=9?.24:n>=6?.18:n>=4?.12:n==3?.08:n==2?.05:0}
+  function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+  var $=function(id){return document.getElementById(id)};
+  $('escolas').innerHTML=ESCOLAS.map(function(e,i){return '<label><input type="checkbox" name="escola" value="'+i+'"><span><b>'+e[0]+'</b><small>'+e[1]+' · R$ '+PRECO[e[2]]+'/mês'+(e[2]?' · mais movimentada':'')+'</small></span></label>'}).join('');
+  $('adicionais').innerHTML=ADIC.map(function(a){var p=a[4]=='pct'?'+50%':a[4]=='dia'?'R$ '+a[3]+' por escola/dia':'+R$ '+a[3]+'/mês';
+    return '<label class="adicional"><input type="checkbox" name="adic" value="'+a[0]+'"><span class="txt"><b>'+a[1]+'</b><br><small>'+a[2]+'</small>'+(a[4]=='dia'?'<span class="qtd">Quantos dias? <input type="number" id="dias" min="1" max="30" value="1" aria-label="Quantidade de dias da marca"></span>':'')+'</span><span class="preco">'+p+'</span></label>'}).join('');
+  function calc(){
+    var esc=[].slice.call(document.querySelectorAll('input[name=escola]:checked')).map(function(c){return ESCOLAS[+c.value]});
+    var meses=+document.querySelector('input[name=meses]:checked').value;
+    var ad={};[].slice.call(document.querySelectorAll('input[name=adic]:checked')).forEach(function(c){ad[c.value]=1});
+    var dias=Math.max(1,Math.min(30,+($('dias').value||1)));
+    var n=esc.length, out=$('resumo'), btn=$('enviar');
+    if(!n){out.innerHTML='<p class="vazio">Marque pelo menos uma escola.</p>';btn.setAttribute('aria-disabled','true');btn.href='#';return}
+    var soma=esc.reduce(function(t,e){return t+PRECO[e[2]]},0), d=desc(n);
+    var base=Math.round(soma*(1-d)); if(n>=9)base=Math.min(base,CIDADE);
+    var mensal=base+(ad.rede?200:0)+(ad.campanha?690:0);
+    if(ad.exclusiva)mensal*=1.5;
+    if(meses>=6)mensal*=.9;
+    mensal=Math.round(mensal*100)/100+(ad.patrocinio?400:0);
+    var avulso=ad.dia?250*n*dias:0, total=mensal*meses+avulso;
+    var linhas=[[n==9?'Cidade toda ('+n+' escolas)':n+(n==1?' escola':' escolas'),brl(soma)]];
+    if(d&&n<9)linhas.push(['Desconto de '+Math.round(d*100)+'%','− '+brl(soma-base)]);
+    if(n>=9)linhas.push(['Preço Cidade toda','− '+brl(soma-base)]);
+    if(ad.rede)linhas.push(['Post em parceria','+ R$ 200,00']);
+    if(ad.campanha)linhas.push(['Campanha','+ R$ 690,00']);
+    if(ad.exclusiva)linhas.push(['Exclusividade','+50%']);
+    if(meses>=6)linhas.push([meses+' meses','−10%']);
+    if(ad.patrocinio)linhas.push(['Conteúdo patrocinado','+ R$ 400,00']);
+    out.innerHTML='<dl>'+linhas.map(function(l){return '<dt>'+l[0]+'</dt><dd>'+l[1]+'</dd>'}).join('')+'</dl>'+
+      '<span class="grande larga">'+brl(mensal)+'</span><span>por mês, por '+meses+' meses</span>'+
+      (avulso?'<p style="margin:10px 0 0">+ Dia da marca: '+dias+(dias==1?' dia':' dias')+' × '+n+(n==1?' escola':' escolas')+' = <b>'+brl(avulso)+'</b> (uma vez)</p>':'')+
+      '<dl style="margin-top:12px"><dt class="total">Total do contrato</dt><dd class="total">'+brl(total)+'</dd></dl>';
+    var emp=$('empresa').value.trim();
+    var msg=['Olá! Montei uma proposta no site da Valp TV'+(emp?' para a '+emp:'')+':','',
+      '• Escolas ('+n+'): '+esc.map(function(e){return e[0]}).join(', '),
+      '• Duração: '+meses+' meses'];
+    ADIC.forEach(function(a){if(ad[a[0]])msg.push('• '+a[1]+(a[0]=='dia'?' ('+dias+(dias==1?' dia':' dias')+')':''))});
+    msg.push('','Valor: '+brl(mensal)+' por mês'+(avulso?' + '+brl(avulso)+' do dia da marca':''),'Total do contrato: '+brl(total),'','Pode me mandar a proposta oficial?');
+    btn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg.join('\n'));btn.setAttribute('aria-disabled','false');
+  }
+  $('todas').addEventListener('click',function(){document.querySelectorAll('input[name=escola]').forEach(function(c){c.checked=true});calc()});
+  $('montador').addEventListener('input',calc);$('montador').addEventListener('change',calc);calc();
+})();
+</script>
 </body>
 </html>
