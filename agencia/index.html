@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Agência Valp · Sites e sistemas em Fortaleza</title>
-<meta name="description" content="A Agência Valp faz sites, lojas virtuais, sistemas sob medida e atendimento automático no WhatsApp para negócios de Fortaleza.">
+<meta name="description" content="A Agência Valp faz sites, tráfego pago, lojas virtuais, sistemas sob medida e atendimento automático no WhatsApp para negócios de Fortaleza.">
 <meta property="og:title" content="Agência Valp · Seu negócio no ar, do jeito certo.">
 <meta property="og:description" content="Sites, lojas virtuais, sistemas sob medida e atendimento no WhatsApp. Feito em Fortaleza, por quem usa o que constrói.">
 <meta property="og:image" content="https://valp.com.br/img/og-agencia.png">
@@ -65,12 +65,15 @@ h2{font-size:clamp(34px,4.6vw,70px);margin:0 0 .6em}
 .lead{max-width:34em;margin:0 0 clamp(32px,4vw,56px)}
 
 /* o que a gente faz */
-.servicos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
+.servicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .servico{background:#fff;border:3px solid var(--preto);padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:10px}
 .servico h3{font-size:clamp(20px,1.6vw,24px);margin:0}
 .servico p{margin:0}
 .servico .para{margin-top:auto;padding-top:12px;font-size:15px;color:#4f4a44}
 .servico a{font-weight:700}
+.servico.chamada{background:var(--limao);text-decoration:none;transition:transform .15s ease}
+.servico.chamada:hover{transform:translateY(-2px)}
+.servico.chamada .para{color:var(--preto);font-weight:700}
 
 /* feito aqui */
 .casos{background:var(--preto);color:var(--creme)}
@@ -79,6 +82,7 @@ h2{font-size:clamp(34px,4.6vw,70px);margin:0 0 .6em}
 .caso{padding:clamp(24px,3vw,40px) clamp(0px,2vw,32px) clamp(24px,3vw,40px) 0;border-bottom:1px solid #3a383a}
 .caso:nth-child(odd){border-right:1px solid #3a383a;padding-right:clamp(20px,3vw,48px)}
 .caso:nth-child(even){padding-left:clamp(20px,3vw,48px)}
+.caso:last-child:nth-child(odd){border-right:0;grid-column:1/-1}
 .caso .tipo{display:inline-block;background:var(--limao);color:var(--preto);font-family:'Space Mono',monospace;font-size:13px;font-weight:700;padding:3px 10px;margin-bottom:14px}
 .caso h3{font-size:clamp(22px,2vw,30px);margin:0 0 .4em}
 .caso p{margin:0;color:#cfc8bb;max-width:32em}
@@ -130,7 +134,7 @@ footer a{color:var(--creme)}
   <div class="wrap">
     <div>
       <h1>Agência Valp · sites e sistemas em Fortaleza</h1>
-      <p>Site para ser encontrado, loja para vender, sistema para sair da planilha e atendimento que responde no WhatsApp mesmo quando você não pode. A gente faz, coloca no ar e continua junto.</p>
+      <p>Site para ser encontrado, anúncio para trazer cliente, loja para vender, sistema para sair da planilha e atendimento que responde no WhatsApp mesmo quando você não pode. A gente faz, coloca no ar e continua junto.</p>
       <div class="botoes">
         <a class="botao" href="orcamento/">Pedir um orçamento <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
         <a class="botao claro" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Quero%20falar%20sobre%20um%20site%20ou%20sistema.">Falar no WhatsApp</a>
@@ -156,6 +160,8 @@ footer a{color:var(--creme)}
       <article class="servico"><h3 class="larga">Loja virtual</h3><p>Catálogo, carrinho e pagamento online, com o seu nome e o seu jeito, sem depender de vitrine dos outros.</p><p class="para">Para quem quer vender sem estar no balcão.</p></article>
       <article class="servico"><h3 class="larga">Sistema sob medida</h3><p>Cadastro, cobrança, agenda, estoque, relatórios: o que hoje vive em planilha e caderno vira um painel simples.</p><p class="para">Para quem perde tempo conferindo tudo à mão.</p></article>
       <article class="servico"><h3 class="larga">Atendimento no WhatsApp</h3><p>Um assistente que responde dúvidas, passa preços e agenda horários a qualquer hora, e chama você quando precisa.</p><p class="para">Feito com a <a href="https://belaconversa.com.br">Bela Conversa</a>.</p></article>
+      <article class="servico"><h3 class="larga">Tráfego pago</h3><p>Anúncios no Instagram, Facebook e Google para levar gente certa até o seu WhatsApp, site ou loja, com verba e público definidos com você.</p><p class="para">Para quem quer mais clientes chegando, sem esperar o boca a boca.</p></article>
+      <a class="servico chamada" href="orcamento/"><h3 class="larga">Não sabe por onde começar?</h3><p>Conte o problema. A gente indica o que resolve, mesmo que seja só uma parte disso tudo.</p><span class="para">Pedir um orçamento ↗</span></a>
     </div>
   </div>
 </section>
@@ -167,6 +173,7 @@ footer a{color:var(--creme)}
     <div class="lista-casos">
       <article class="caso"><span class="tipo">Atendimento no WhatsApp</span><h3 class="larga">Escola de idiomas</h3><p>Assistente que atende os interessados, explica os cursos, tira dúvidas e marca a visita, com painel para a equipe acompanhar as conversas.</p></article>
       <article class="caso"><span class="tipo">Sistema sob medida</span><h3 class="larga">Valp TV</h3><p>Sistema completo de mídia indoor: painel de vendas e contratos, telas que continuam tocando sem internet e QR code que mede quem se interessou.</p></article>
+      <article class="caso"><span class="tipo">Tráfego pago</span><h3 class="larga">Campanha de matrícula</h3><p>Anúncios no Instagram e no Facebook levando interessados para o WhatsApp e para uma página da campanha, com verba dividida por região da cidade.</p></article>
       <article class="caso"><span class="tipo">Sistema sob medida</span><h3 class="larga">Cobrança e caixa</h3><p>Mensalidades, conferência de pagamentos e painel financeiro para uma escola deixar de controlar tudo em planilha.</p></article>
       <article class="caso"><span class="tipo">Automação</span><h3 class="larga">Studio Valp</h3><p>Pedidos que viram, sozinhos, arquivo de impressão e fila de produção na oficina de 3D.</p></article>
     </div>
