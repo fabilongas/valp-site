@@ -123,6 +123,21 @@ footer a{color:var(--creme)}
 @media (max-width:520px){.formatos{grid-template-columns:1fr}}
 .fita .anuncio.outro{background:#1d3f7a;color:#EBE5DA}
 .sutil-fita{color:#a9a39a;margin:.8rem 0 0;font-size:.95rem}
+/* preços */
+.planos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);margin-bottom:clamp(24px,3vw,40px)}
+.plano{background:#fff;border-top:8px solid var(--preto);padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:8px}
+.plano.destaque{background:var(--azul);border-top-color:var(--preto)}
+.plano h3{font-size:clamp(20px,1.6vw,24px);margin:0}
+.plano p{margin:0}
+.plano .valor span{font-size:clamp(36px,3.6vw,52px);margin-right:4px}
+.descontos{border-collapse:collapse;width:100%;max-width:760px;margin:0 0 24px;font-size:16px}
+.descontos caption{text-align:left;font-weight:700;margin-bottom:8px}
+.descontos th,.descontos td{border-bottom:1px solid #c9bfae;padding:10px 8px;text-align:center}
+.descontos th[scope=row],.descontos thead th:first-child{text-align:left}
+.extras{margin:0 0 28px;padding-left:1.1em;max-width:46em}
+.extras li{margin-bottom:.4em}
+.botao.escuro{background:var(--preto);color:var(--creme)}
+@media (max-width:860px){.planos{grid-template-columns:1fr}.descontos{font-size:14px}}
 </style>
 </head>
 <body>
@@ -131,6 +146,7 @@ footer a{color:var(--creme)}
     <a href="./" aria-label="Valp TV, início"><img src="../img/tv-negativo.svg" alt="Valp TV" width="144" height="52"></a>
     <nav aria-label="Seções">
       <a class="esconde" href="#como">Como funciona</a>
+      <a class="esconde" href="#precos">Preços</a>
       <a class="esconde" href="#publicos">Anunciar</a>
       <a href="../">Valp</a>
     </nav>
@@ -212,6 +228,29 @@ footer a{color:var(--creme)}
       <article class="formato"><h3 class="larga">Parceria no Instagram</h3><p>Post em collab e stories para levar a sua marca também para as redes.</p></article>
       <article class="formato"><h3 class="larga">Ativação no local</h3><p>Estande, amostra, degustação ou sorteio para quem está esperando.</p></article>
     </div>
+  </div>
+</section>
+
+<section class="precos" id="precos" aria-labelledby="preco-t">
+  <div class="wrap">
+    <h2 class="larga" id="preco-t">Quanto custa.</h2>
+    <p class="lead">Você escolhe em quais escolas o seu anúncio passa. Cada escola custa <strong>R$ 99</strong> por mês nas mais movimentadas e <strong>R$ 79</strong> nas demais. Quanto mais escolas, maior o desconto.</p>
+    <div class="planos">
+      <article class="plano"><h3 class="larga">1 escola</h3><p class="valor"><span class="larga">R$ 79</span> a R$ 99/mês</p><p>Para o negócio do bairro que quer falar com quem mora perto.</p></article>
+      <article class="plano"><h3 class="larga">4 escolas</h3><p class="valor"><span class="larga">R$ 348</span>/mês</p><p>As 4 mais movimentadas, já com 12% de desconto.</p></article>
+      <article class="plano destaque"><h3 class="larga">Cidade toda</h3><p class="valor"><span class="larga">R$ 599</span>/mês</p><p>Todas as escolas, o maior alcance pelo menor preço por escola.</p></article>
+    </div>
+    <table class="descontos">
+      <caption>Desconto por quantidade de escolas</caption>
+      <thead><tr><th scope="col">Escolas</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4 a 5</th><th scope="col">6 a 8</th><th scope="col">Todas</th></tr></thead>
+      <tbody><tr><th scope="row">Desconto</th><td>—</td><td>5%</td><td>8%</td><td>12%</td><td>18%</td><td>R$ 599</td></tr></tbody>
+    </table>
+    <ul class="extras">
+      <li>Contrato mínimo de 3 meses. Fechando 6 meses ou mais, 10% de desconto.</li>
+      <li>Extras: post em parceria no Instagram (+R$ 200), campanha com bilhetes e ativação no local (+R$ 690), exclusividade do seu ramo (+50%).</li>
+      <li>Fundadores: os 10 primeiros anunciantes pagam 30% menos nos 3 primeiros meses.</li>
+    </ul>
+    <a class="botao escuro" href="https://wa.me/5585996170249?text=Ol%C3%A1!%20Quero%20uma%20proposta%20da%20Valp%20TV.">Pedir uma proposta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
   </div>
 </section>
 
