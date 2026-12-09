@@ -283,7 +283,7 @@ footer a{color:var(--creme)}
     </table>
     <ul class="extras">
       <li>Contrato mínimo de 3 meses. Fechando 6 meses ou mais, 10% de desconto.</li>
-      <li>Extras: post em parceria no Instagram (+R$ 200), campanha com bilhetes e ativação no local (+R$ 690), exclusividade do seu ramo (+50%), dia da marca (R$ 350 por escola, por dia).</li>
+      <li>Extras: post em parceria no Instagram (+R$ 200), campanha com bilhetes e ativação no local (+R$ 690), exclusividade do seu ramo (+50%), dia da marca (R$ 350 por escola, por dia), vídeo temático no Instagram (R$ 350 por vídeo).</li>
       <li>Fundadores: os 10 primeiros anunciantes pagam 30% menos nos 3 primeiros meses.</li>
     </ul>
     <a class="botao escuro" href="#monte">Montar a minha proposta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
@@ -373,19 +373,21 @@ footer a{color:var(--creme)}
     ['rede','Post em parceria no Instagram','Collab e stories no Instagram das escolas escolhidas.',200,'mes'],
     ['campanha','Campanha','Seu anúncio passa 2 vezes por volta, bilhetes com QR para entregar e 1 ativação no local.',690,'mes'],
     ['exclusiva','Exclusividade do seu ramo','Nenhum concorrente direto nas mesmas telas durante o contrato.',0.5,'pct'],
+    ['video','Vídeo temático no Instagram','Um vídeo sobre o seu negócio, gravado na escola e postado em parceria no Instagram.',350,'video'],
     ['dia','Dia da marca','Um dia em que a sua marca domina as telas da escola, com ação presencial combinada.',350,'dia']];
   var PRECO={1:99,0:79}, CIDADE=599;
   function desc(n){return n>=9?.24:n>=6?.18:n>=4?.12:n==3?.08:n==2?.05:0}
   function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
   var $=function(id){return document.getElementById(id)};
   $('escolas').innerHTML=ESCOLAS.map(function(e,i){return '<label><input type="checkbox" name="escola" value="'+i+'"><span><b>'+e[0]+'</b><small>'+e[1]+' · R$ '+PRECO[e[2]]+'/mês'+(e[2]?' · mais movimentada':'')+'</small></span></label>'}).join('');
-  $('adicionais').innerHTML=ADIC.map(function(a){var p=a[4]=='pct'?'+50%':a[4]=='dia'?'R$ '+a[3]+' por escola/dia':'+R$ '+a[3]+'/mês';
-    return '<label class="adicional"><input type="checkbox" name="adic" value="'+a[0]+'"><span class="txt"><b>'+a[1]+'</b><br><small>'+a[2]+'</small>'+(a[4]=='dia'?'<span class="qtd">Quantos dias? <input type="number" id="dias" min="1" max="30" value="1" aria-label="Quantidade de dias da marca"></span>':'')+'</span><span class="preco">'+p+'</span></label>'}).join('');
+  $('adicionais').innerHTML=ADIC.map(function(a){var p=a[4]=='pct'?'+50%':a[4]=='dia'?'R$ '+a[3]+' por escola/dia':a[4]=='video'?'R$ '+a[3]+' por vídeo':'+R$ '+a[3]+'/mês';
+    return '<label class="adicional"><input type="checkbox" name="adic" value="'+a[0]+'"><span class="txt"><b>'+a[1]+'</b><br><small>'+a[2]+'</small>'+(a[4]=='dia'?'<span class="qtd">Quantos dias? <input type="number" id="dias" min="1" max="30" value="1" aria-label="Quantidade de dias da marca"></span>':'')+(a[4]=='video'?'<span class="qtd">Quantos vídeos? <input type="number" id="videos" min="1" max="12" value="1" aria-label="Quantidade de vídeos"></span>':'')+'</span><span class="preco">'+p+'</span></label>'}).join('');
   function calc(){
     var esc=[].slice.call(document.querySelectorAll('input[name=escola]:checked')).map(function(c){return ESCOLAS[+c.value]});
     var meses=+document.querySelector('input[name=meses]:checked').value;
     var ad={};[].slice.call(document.querySelectorAll('input[name=adic]:checked')).forEach(function(c){ad[c.value]=1});
     var dias=Math.max(1,Math.min(30,+($('dias').value||1)));
+    var videos=Math.max(1,Math.min(12,+($('videos').value||1)));
     var n=esc.length, out=$('resumo'), btn=$('enviar');
     if(!n){out.innerHTML='<p class="vazio">Marque pelo menos uma escola.</p>';btn.setAttribute('aria-disabled','true');btn.href='#';return}
     var soma=esc.reduce(function(t,e){return t+PRECO[e[2]]},0), d=desc(n);
@@ -394,7 +396,7 @@ footer a{color:var(--creme)}
     if(ad.exclusiva)mensal*=1.5;
     if(meses>=6)mensal*=.9;
     mensal=Math.round(mensal*100)/100;
-    var avulso=ad.dia?350*n*dias:0, total=mensal*meses+avulso;
+    var avulsoDia=ad.dia?350*n*dias:0, avulsoVideo=ad.video?350*videos:0, avulso=avulsoDia+avulsoVideo, total=mensal*meses+avulso;
     var linhas=[[n==9?'Cidade toda ('+n+' escolas)':n+(n==1?' escola':' escolas'),brl(soma)]];
     if(d&&n<9)linhas.push(['Desconto de '+Math.round(d*100)+'%','− '+brl(soma-base)]);
     if(n>=9)linhas.push(['Preço Cidade toda','− '+brl(soma-base)]);
@@ -404,14 +406,15 @@ footer a{color:var(--creme)}
     if(meses>=6)linhas.push([meses+' meses','−10%']);
     out.innerHTML='<dl>'+linhas.map(function(l){return '<dt>'+l[0]+'</dt><dd>'+l[1]+'</dd>'}).join('')+'</dl>'+
       '<span class="grande larga">'+brl(mensal)+'</span><span>por mês, por '+meses+' meses</span>'+
-      (avulso?'<p style="margin:10px 0 0">+ Dia da marca: '+dias+(dias==1?' dia':' dias')+' × '+n+(n==1?' escola':' escolas')+' = <b>'+brl(avulso)+'</b> (uma vez)</p>':'')+
+      (avulsoDia?'<p style="margin:10px 0 0">+ Dia da marca: '+dias+(dias==1?' dia':' dias')+' × '+n+(n==1?' escola':' escolas')+' = <b>'+brl(avulsoDia)+'</b> (uma vez)</p>':'')+
+      (avulsoVideo?'<p style="margin:6px 0 0">+ Vídeo temático: '+videos+(videos==1?' vídeo':' vídeos')+' = <b>'+brl(avulsoVideo)+'</b> (uma vez)</p>':'')+
       '<dl style="margin-top:12px"><dt class="total">Total do contrato</dt><dd class="total">'+brl(total)+'</dd></dl>';
     var emp=$('empresa').value.trim();
     var msg=['Olá! Montei uma proposta no site da Valp TV'+(emp?' para a '+emp:'')+':','',
       '• Escolas ('+n+'): '+esc.map(function(e){return e[0]}).join(', '),
       '• Duração: '+meses+' meses'];
-    ADIC.forEach(function(a){if(ad[a[0]])msg.push('• '+a[1]+(a[0]=='dia'?' ('+dias+(dias==1?' dia':' dias')+')':''))});
-    msg.push('','Valor: '+brl(mensal)+' por mês'+(avulso?' + '+brl(avulso)+' do dia da marca':''),'Total do contrato: '+brl(total),'','Pode me mandar a proposta oficial?');
+    ADIC.forEach(function(a){if(ad[a[0]])msg.push('• '+a[1]+(a[0]=='dia'?' ('+dias+(dias==1?' dia':' dias')+')':a[0]=='video'?' ('+videos+(videos==1?' vídeo':' vídeos')+')':''))});
+    msg.push('','Valor: '+brl(mensal)+' por mês'+(avulso?' + '+brl(avulso)+' de ações avulsas':''),'Total do contrato: '+brl(total),'','Pode me mandar a proposta oficial?');
     btn.href='https://wa.me/'+WA+'?text='+encodeURIComponent(msg.join('\n'));btn.setAttribute('aria-disabled','false');
   }
   $('todas').addEventListener('click',function(){document.querySelectorAll('input[name=escola]').forEach(function(c){c.checked=true});calc()});
