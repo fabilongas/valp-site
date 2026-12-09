@@ -11,6 +11,15 @@
         ],
         "createdAt": "2026-12-08T23:10:38.005Z",
         "reason": "Claude: falso positivo; seções de largura total com recuo lateral pelo .wrap (20–72px) e linhas de valores separadas só por filetes horizontais com 26–40px acima e abaixo, conferido nos prints de computador e celular"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "tv/index.html"
+        ],
+        "createdAt": "2026-12-09T04:05:18.758Z",
+        "reason": "Creme #EBE5DA é cor oficial da marca Valp (brandbook; memória feedback-creme-valp)"
       }
     ]
   }

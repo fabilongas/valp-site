@@ -117,6 +117,8 @@ footer a{color:var(--creme)}
 .formato p{margin:0}
 @media (max-width:860px){.numeros .grade{grid-template-columns:1fr}.formatos{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.formatos{grid-template-columns:1fr}}
+.fita .anuncio.outro{background:#1d3f7a;color:#EBE5DA}
+.sutil-fita{color:#a9a39a;margin:.8rem 0 0;font-size:.95rem}
 </style>
 </head>
 <body>
@@ -182,13 +184,14 @@ footer a{color:var(--creme)}
 <section class="programa" aria-labelledby="prog-t">
   <div class="wrap">
     <h2 class="larga" id="prog-t">O que passa na tela.</h2>
-    <p class="lead">Poucos anunciantes por tela, intercalados com conteúdo do local. Assim a tela continua útil para quem está esperando, e o seu anúncio não se perde no meio de dezenas de outros.</p>
+    <p class="lead">A cada dois conteúdos do local, entra um anúncio. São no máximo 20 anunciantes por tela, para a tela continuar útil para quem está esperando. O seu anúncio passa uma vez a cada volta (duas, no pacote Campanha), e com exclusividade nenhum concorrente do seu ramo entra na mesma tela.</p>
     <div class="fita" aria-label="Exemplo de sequência na tela">
       <div class="local">Aviso do local</div><div class="local">Dica do dia</div><div class="anuncio">Seu anúncio</div>
-      <div class="local">Aviso do local</div><div class="local">Agenda</div><div class="anuncio">Outro anunciante</div>
-      <div class="local">Aviso do local</div><div class="local">Promoção da casa</div><div class="anuncio">Seu anúncio</div>
+      <div class="local">Agenda</div><div class="local">Aviso do local</div><div class="anuncio outro">Outro anunciante</div>
+      <div class="local">Promoção da casa</div><div class="local">Dica do dia</div><div class="anuncio outro">Outro anunciante</div>
     </div>
-    <div class="legenda" aria-hidden="true"><span style="--c:#2a282a">Conteúdo do local</span><span style="--c:var(--azul)">Anúncio de 15 segundos</span></div>
+    <p class="sutil-fita">…e assim por diante, até fechar a volta. Depois começa de novo.</p>
+    <div class="legenda" aria-hidden="true"><span style="--c:#2a282a">Conteúdo do local</span><span style="--c:var(--azul)">Seu anúncio (15 s)</span><span style="--c:#1d3f7a">Outros anunciantes</span></div>
   </div>
 </section>
 
