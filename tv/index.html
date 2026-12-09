@@ -283,7 +283,7 @@ footer a{color:var(--creme)}
     </table>
     <ul class="extras">
       <li>Contrato mínimo de 3 meses. Fechando 6 meses ou mais, 10% de desconto.</li>
-      <li>Extras: post em parceria no Instagram (+R$ 200), campanha com bilhetes e ativação no local (+R$ 690), exclusividade do seu ramo (+50%).</li>
+      <li>Extras: post em parceria no Instagram (+R$ 200), campanha com bilhetes e ativação no local (+R$ 690), exclusividade do seu ramo (+50%), dia da marca (R$ 350 por escola, por dia).</li>
       <li>Fundadores: os 10 primeiros anunciantes pagam 30% menos nos 3 primeiros meses.</li>
     </ul>
     <a class="botao escuro" href="#monte">Montar a minha proposta <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
@@ -311,7 +311,7 @@ footer a{color:var(--creme)}
       <fieldset>
         <legend><span class="passo mono">3</span> Quer somar alguma ação?</legend>
         <div class="adicionais" id="adicionais"></div>
-        <p class="ajuda nota">(Os custos das ações são por conta do contratante: brindes, amostras, material impresso, equipe e produção. As escolas e a Valp TV disponibilizam o espaço e o contato com os alunos e as famílias.)</p>
+        <p class="ajuda nota">(Os custos das ações são por conta do contratante: brindes, amostras, material impresso, equipe e produção. A Wizard e a Valp TV disponibilizam o espaço e o contato com os alunos e as famílias.)</p>
       </fieldset>
       <aside class="resumo" aria-live="polite">
         <h3 class="larga">Sua proposta</h3>
@@ -373,8 +373,7 @@ footer a{color:var(--creme)}
     ['rede','Post em parceria no Instagram','Collab e stories no Instagram das escolas escolhidas.',200,'mes'],
     ['campanha','Campanha','Seu anúncio passa 2 vezes por volta, bilhetes com QR para entregar e 1 ativação no local.',690,'mes'],
     ['exclusiva','Exclusividade do seu ramo','Nenhum concorrente direto nas mesmas telas durante o contrato.',0.5,'pct'],
-    ['patrocinio','Conteúdo patrocinado','Um quadro útil da escola, como a dica do dia, com “oferecido por” a sua marca.',400,'mes'],
-    ['dia','Dia da marca','Um dia em que a sua marca domina as telas da escola, com ação presencial combinada.',250,'dia']];
+    ['dia','Dia da marca','Um dia em que a sua marca domina as telas da escola, com ação presencial combinada.',350,'dia']];
   var PRECO={1:99,0:79}, CIDADE=599;
   function desc(n){return n>=9?.24:n>=6?.18:n>=4?.12:n==3?.08:n==2?.05:0}
   function brl(v){return 'R$ '+v.toFixed(2).replace('.',',').replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
@@ -394,8 +393,8 @@ footer a{color:var(--creme)}
     var mensal=base+(ad.rede?200:0)+(ad.campanha?690:0);
     if(ad.exclusiva)mensal*=1.5;
     if(meses>=6)mensal*=.9;
-    mensal=Math.round(mensal*100)/100+(ad.patrocinio?400:0);
-    var avulso=ad.dia?250*n*dias:0, total=mensal*meses+avulso;
+    mensal=Math.round(mensal*100)/100;
+    var avulso=ad.dia?350*n*dias:0, total=mensal*meses+avulso;
     var linhas=[[n==9?'Cidade toda ('+n+' escolas)':n+(n==1?' escola':' escolas'),brl(soma)]];
     if(d&&n<9)linhas.push(['Desconto de '+Math.round(d*100)+'%','− '+brl(soma-base)]);
     if(n>=9)linhas.push(['Preço Cidade toda','− '+brl(soma-base)]);
@@ -403,7 +402,6 @@ footer a{color:var(--creme)}
     if(ad.campanha)linhas.push(['Campanha','+ R$ 690,00']);
     if(ad.exclusiva)linhas.push(['Exclusividade','+50%']);
     if(meses>=6)linhas.push([meses+' meses','−10%']);
-    if(ad.patrocinio)linhas.push(['Conteúdo patrocinado','+ R$ 400,00']);
     out.innerHTML='<dl>'+linhas.map(function(l){return '<dt>'+l[0]+'</dt><dd>'+l[1]+'</dd>'}).join('')+'</dl>'+
       '<span class="grande larga">'+brl(mensal)+'</span><span>por mês, por '+meses+' meses</span>'+
       (avulso?'<p style="margin:10px 0 0">+ Dia da marca: '+dias+(dias==1?' dia':' dias')+' × '+n+(n==1?' escola':' escolas')+' = <b>'+brl(avulso)+'</b> (uma vez)</p>':'')+
