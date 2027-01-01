@@ -68,6 +68,17 @@ section{padding-block:clamp(64px,9vw,130px)}
 h2{font-size:clamp(34px,4.6vw,70px);margin:0 0 .6em}
 .lead{max-width:34em;margin:0 0 clamp(32px,4vw,56px)}
 
+/* anúncio em vídeo */
+.video{background:var(--preto);color:var(--creme);padding-top:0}
+.video .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(28px,5vw,72px);align-items:center}
+.video h2{margin-bottom:.4em}
+.video p{margin:0 0 28px;max-width:28em;color:#cfc8bb;font-size:clamp(18px,1.45vw,22px)}
+.tela{position:relative;border:3px solid var(--creme);background:var(--limao)}
+.tela video{display:block;width:100%;height:auto;aspect-ratio:9/16}
+.tocar{position:absolute;left:50%;top:72%;transform:translate(-50%,-50%);width:84px;height:84px;padding:0;border:0;border-radius:50%;background:var(--preto);color:var(--limao);cursor:pointer;display:grid;place-items:center}
+.tocar[hidden]{display:none}
+.tocar svg{width:34px;height:34px;margin-left:5px}
+
 /* o que a gente faz */
 .servicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.4vw,20px)}
 .servico{background:#fff;border:3px solid var(--preto);padding:clamp(22px,2.4vw,32px);display:flex;flex-direction:column;gap:10px}
@@ -112,7 +123,8 @@ footer a{color:var(--creme)}
 @media (max-width:960px){.servicos{grid-template-columns:1fr 1fr}}
 @media (max-width:860px){
   header nav .esconde{display:none}
-  .abertura .wrap,.final .wrap{grid-template-columns:1fr}
+  .abertura .wrap,.video .wrap,.final .wrap{grid-template-columns:1fr}
+  .tela{max-width:380px;width:100%;justify-self:center}
   .passos{grid-template-columns:1fr 1fr}
   .lista-casos{grid-template-columns:1fr}
   .caso:nth-child(odd){border-right:0;padding-right:0}
@@ -153,6 +165,23 @@ footer a{color:var(--creme)}
         <span class="linha larga">no ar.</span>
         <small class="mono">do jeito certo</small>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="video" id="video" aria-labelledby="video-t">
+  <div class="wrap">
+    <div>
+      <h2 class="larga" id="video-t">Veja em 30 segundos.</h2>
+      <p>Cliente sem resposta, tudo na planilha, venda só no direct. Veja no que cada problema virou: conversa, sistema, loja, site, marca e anúncio.</p>
+      <a class="botao" href="orcamento/">Contar o meu problema <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 13 13 3M5 3h8v8" stroke="currentColor" stroke-width="2" fill="none"/></svg></a>
+    </div>
+    <div class="tela">
+      <video id="anuncio" controls playsinline preload="none" width="720" height="1280" poster="video/capa.jpg" aria-label="Anúncio da Agência Valp, 30 segundos, com som">
+        <source src="video/anuncio-agencia-valp.mp4" type="video/mp4">
+        <a href="video/anuncio-agencia-valp.mp4">Assistir ao vídeo</a>
+      </video>
+      <button class="tocar" id="tocar" type="button" aria-label="Assistir ao vídeo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20l16-10z" fill="currentColor"/></svg></button>
     </div>
   </div>
 </section>
@@ -216,5 +245,14 @@ footer a{color:var(--creme)}
     <span>Uma marca <a href="../">Valp</a></span>
   </div>
 </footer>
+<script>
+(function(){
+  var v=document.getElementById('anuncio'),b=document.getElementById('tocar');
+  b.hidden=false;
+  b.addEventListener('click',function(){v.play();v.focus()});
+  v.addEventListener('play',function(){b.hidden=true});
+  v.addEventListener('ended',function(){v.load();b.hidden=false});
+})();
+</script>
 </body>
 </html>
